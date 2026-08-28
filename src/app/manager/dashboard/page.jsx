@@ -5,11 +5,12 @@ import { PieChart, Pie, Cell, BarChart, Bar, XAxis, YAxis, CartesianGrid, Toolti
 import api from '../../../lib/axios';
 import { unwrapList, unwrapData } from '../../../lib/apiHelpers';
 import { useAuth } from '../../../hooks/useAuth';
-import DashboardLayout from '../../../components/DashboardLayout';
+import { usePageTitle } from '../../../components/DashboardLayout';
 import { STATUS_COLORS, CHART_PALETTE } from '../../../lib/constants';
 import { FiPlus } from 'react-icons/fi';
 
 export default function ManagerDashboard() {
+  usePageTitle('Manager Dashboard');
   const { loading: authLoading } = useAuth();
   const [data, setData] = useState(null);
   const [projects, setProjects] = useState([]);
@@ -35,9 +36,8 @@ export default function ManagerDashboard() {
 
   if (authLoading || loading) {
     return (
-      <DashboardLayout title="Dashboard">
-        <div className="flex justify-center h-64 items-center"><div className="spinner" /></div>
-      </DashboardLayout>
+      <div className="flex justify-center h-64 items-center"><div className="spinner" /></div>
+      
     );
   }
 
@@ -57,8 +57,7 @@ export default function ManagerDashboard() {
   ];
 
   return (
-    <DashboardLayout title="Manager Dashboard">
-      <div className="space-y-6">
+    <div className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 flex-1">
             {stats.map((s, i) => (
@@ -145,6 +144,6 @@ export default function ManagerDashboard() {
           </table>
         </div>
       </div>
-    </DashboardLayout>
+    
   );
 }

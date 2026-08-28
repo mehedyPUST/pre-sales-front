@@ -1,9 +1,9 @@
 'use client';
+import { usePageTitle } from '../../../../components/DashboardLayout';
 import { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import api from '../../../../lib/axios';
 import { unwrapList, unwrapData } from '../../../../lib/apiHelpers';
-import DashboardLayout from '../../../../components/DashboardLayout';
 import { STATUS_COLORS, PRIORITY_COLORS } from '../../../../lib/constants';
 import { format } from 'date-fns';
 import toast from 'react-hot-toast';
@@ -17,6 +17,7 @@ export default function ProjectDetailPage() {
   const [project, setProject] = useState(null);
   const [engineers, setEngineers] = useState([]);
   const [loading, setLoading] = useState(true);
+  usePageTitle(project?.name || 'Project');
   const [reviewComment, setReviewComment] = useState('');
   const [lossReason, setLossReason] = useState('');
   const [cancelReason, setCancelReason] = useState('');
@@ -157,27 +158,24 @@ export default function ProjectDetailPage() {
 
   if (loading) {
     return (
-      <DashboardLayout title="Project">
-        <div className="flex justify-center h-64 items-center">
+      <div className="flex justify-center h-64 items-center">
           <div className="spinner" />
         </div>
-      </DashboardLayout>
+      
     );
   }
 
   if (!project) {
     return (
-      <DashboardLayout title="Project">
-        <div className="card text-center py-12 text-slate-400">Project not found</div>
-      </DashboardLayout>
+      <div className="card text-center py-12 text-slate-400">Project not found</div>
+      
     );
   }
 
   const isClosed = ['Won', 'Lost', 'Cancelled'].includes(project.status);
 
   return (
-    <DashboardLayout title={project.name}>
-      <div className="space-y-5 max-w-4xl">
+    <div className="w-full space-y-5">
         <div className="card">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
@@ -471,6 +469,6 @@ export default function ProjectDetailPage() {
           ← Back to list
         </button>
       </div>
-    </DashboardLayout>
+    
   );
 }

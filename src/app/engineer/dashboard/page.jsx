@@ -1,9 +1,9 @@
 'use client';
+import { usePageTitle } from '../../../components/DashboardLayout';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import api from '../../../lib/axios';
 import { unwrapList, unwrapData } from '../../../lib/apiHelpers';
-import DashboardLayout from '../../../components/DashboardLayout';
 import { STATUS_COLORS } from '../../../lib/constants';
 import { format } from 'date-fns';
 import { FiBell, FiAlertCircle, FiRefreshCw, FiUserPlus, FiSlash } from 'react-icons/fi';
@@ -18,6 +18,7 @@ const ALERT_STYLES = {
 };
 
 export default function EngineerDashboard() {
+  usePageTitle('My Projects');
   const [projects, setProjects] = useState([]);
   const [alerts, setAlerts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -68,8 +69,7 @@ export default function EngineerDashboard() {
   ];
 
   return (
-    <DashboardLayout title="My Projects">
-      <div className="space-y-6">
+    <div className="space-y-6">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
           {stats.map((s) => (
             <div key={s.label} className={`card ${s.bg} border-0`}>
@@ -199,6 +199,6 @@ export default function EngineerDashboard() {
           )}
         </div>
       </div>
-    </DashboardLayout>
+    
   );
 }

@@ -1,5 +1,6 @@
 import './globals.css';
 import { Toaster } from 'react-hot-toast';
+import { AuthProvider } from '../context/AuthContext';
 
 export const metadata = {
   title: 'Pre-Sales Management System',
@@ -44,21 +45,23 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body className="bg-slate-50 text-slate-900 antialiased min-h-screen font-sans">
-        {children}
-        <Toaster
-          position="top-right"
-          toastOptions={{
-            duration: 3200,
-            style: {
-              fontSize: '13px',
-              borderRadius: '12px',
-              boxShadow: '0 8px 24px rgba(15,23,42,0.1)',
-              border: '1px solid #e2e8f0',
-            },
-            success: { iconTheme: { primary: '#10b981', secondary: '#fff' } },
-            error: { iconTheme: { primary: '#ef4444', secondary: '#fff' } },
-          }}
-        />
+        <AuthProvider>
+          {children}
+          <Toaster
+            position="top-right"
+            toastOptions={{
+              duration: 3200,
+              style: {
+                fontSize: '13px',
+                borderRadius: '12px',
+                boxShadow: '0 8px 24px rgba(15,23,42,0.1)',
+                border: '1px solid #e2e8f0',
+              },
+              success: { iconTheme: { primary: '#10b981', secondary: '#fff' } },
+              error: { iconTheme: { primary: '#ef4444', secondary: '#fff' } },
+            }}
+          />
+        </AuthProvider>
       </body>
     </html>
   );

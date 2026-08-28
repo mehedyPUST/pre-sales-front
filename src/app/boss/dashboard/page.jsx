@@ -7,12 +7,13 @@ import {
 import api from '../../../lib/axios';
 import { unwrapList, unwrapData } from '../../../lib/apiHelpers';
 import { useAuth } from '../../../hooks/useAuth';
-import DashboardLayout from '../../../components/DashboardLayout';
+import { usePageTitle } from '../../../components/DashboardLayout';
 import StatsCards from './components/StatsCards';
 import { STATUS_COLORS, CHART_PALETTE } from '../../../lib/constants';
 import { format } from 'date-fns';
 
 export default function BossDashboard() {
+  usePageTitle('Boss Analytics');
   const { loading: authLoading } = useAuth();
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -33,17 +34,15 @@ export default function BossDashboard() {
 
   if (authLoading || loading) {
     return (
-      <DashboardLayout title="Analytics">
-        <div className="flex items-center justify-center h-64"><div className="spinner" /></div>
-      </DashboardLayout>
+      <div className="flex items-center justify-center h-64"><div className="spinner" /></div>
+      
     );
   }
 
   if (!data) {
     return (
-      <DashboardLayout title="Analytics">
-        <div className="card text-center py-12 text-slate-400">No data available yet</div>
-      </DashboardLayout>
+      <div className="card text-center py-12 text-slate-400">No data available yet</div>
+      
     );
   }
 
@@ -62,8 +61,7 @@ export default function BossDashboard() {
   ];
 
   return (
-    <DashboardLayout title="Boss Analytics">
-      <div className="space-y-6">
+    <div className="space-y-6">
         <StatsCards stats={summary} />
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -204,6 +202,6 @@ export default function BossDashboard() {
           </table>
         </div>
       </div>
-    </DashboardLayout>
+    
   );
 }

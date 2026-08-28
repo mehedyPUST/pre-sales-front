@@ -3,8 +3,8 @@ import { useEffect, useState, useMemo } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import api from '../../../../lib/axios';
 import { useAuth } from '../../../../hooks/useAuth';
+import { usePageTitle } from '../../../../components/DashboardLayout';
 import { unwrapData } from '../../../../lib/apiHelpers';
-import DashboardLayout from '../../../../components/DashboardLayout';
 import { STATUS_COLORS } from '../../../../lib/constants';
 import { format } from 'date-fns';
 import toast from 'react-hot-toast';
@@ -34,6 +34,7 @@ export default function EngineerProjectPage() {
   const { user } = useAuth();
   const [project, setProject] = useState(null);
   const [loading, setLoading] = useState(true);
+  usePageTitle(project?.name || 'Project');
   const [remarks, setRemarks] = useState({});
   const [saving, setSaving] = useState(null);
   const [starting, setStarting] = useState(false);
@@ -155,27 +156,24 @@ export default function EngineerProjectPage() {
 
   if (loading) {
     return (
-      <DashboardLayout title="Project">
-        <div className="flex justify-center h-64 items-center">
+      <div className="flex justify-center h-64 items-center">
           <div className="spinner" />
         </div>
-      </DashboardLayout>
+      
     );
   }
 
   if (!project) {
     return (
-      <DashboardLayout title="Project">
-        <div className="card text-center py-12 text-slate-400">
+      <div className="card text-center py-12 text-slate-400">
           Not found or not assigned to you
         </div>
-      </DashboardLayout>
+      
     );
   }
 
   return (
-    <DashboardLayout title={project.name}>
-      <div className="max-w-3xl mx-auto space-y-5">
+    <div className="w-full space-y-5">
         {/* Header */}
         <div className="card">
           <div className="flex flex-wrap items-start justify-between gap-3">
@@ -507,7 +505,7 @@ export default function EngineerProjectPage() {
           <FiChevronRight size={14} className="rotate-180" /> Back to my projects
         </button>
       </div>
-    </DashboardLayout>
+    
   );
 }
 

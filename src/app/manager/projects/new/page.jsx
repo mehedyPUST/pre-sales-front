@@ -1,14 +1,15 @@
 'use client';
+import { usePageTitle } from '../../../../components/DashboardLayout';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import api from '../../../../lib/axios';
 import { unwrapList, unwrapData } from '../../../../lib/apiHelpers';
-import DashboardLayout from '../../../../components/DashboardLayout';
 import { SYSTEMS, TASK_TYPES, PRIORITIES } from '../../../../lib/constants';
 import { FiPlus, FiTrash2 } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 
 export default function NewProjectPage() {
+  usePageTitle('New Project');
   const router = useRouter();
   const [engineers, setEngineers] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -88,8 +89,7 @@ export default function NewProjectPage() {
   };
 
   return (
-    <DashboardLayout title="New Project">
-      <form onSubmit={handleSubmit} className="max-w-3xl space-y-5">
+    <form onSubmit={handleSubmit} className="w-full space-y-5">
         <div className="card space-y-4">
           <h2 className="section-title flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-500" />
@@ -186,6 +186,6 @@ export default function NewProjectPage() {
           <button type="button" className="btn-secondary" onClick={() => router.back()}>Cancel</button>
         </div>
       </form>
-    </DashboardLayout>
+    
   );
 }

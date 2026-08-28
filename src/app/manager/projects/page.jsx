@@ -1,14 +1,15 @@
 'use client';
+import { usePageTitle } from '../../../components/DashboardLayout';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import api from '../../../lib/axios';
 import { unwrapList, unwrapData } from '../../../lib/apiHelpers';
-import DashboardLayout from '../../../components/DashboardLayout';
 import { SYSTEMS, PROJECT_STATUSES, STATUS_COLORS, PRIORITY_COLORS } from '../../../lib/constants';
 import { format } from 'date-fns';
 import { FiPlus, FiSearch, FiFilter } from 'react-icons/fi';
 
 export default function ManagerProjectsPage() {
+  usePageTitle('Projects');
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
@@ -35,8 +36,7 @@ export default function ManagerProjectsPage() {
   useEffect(() => { fetchProjects(); }, []);
 
   return (
-    <DashboardLayout title="Projects">
-      <div className="space-y-4">
+    <div className="space-y-4">
         <div className="flex flex-wrap gap-3 items-center justify-between">
           <div className="flex flex-wrap gap-2 flex-1">
             <div className="relative">
@@ -123,6 +123,6 @@ export default function ManagerProjectsPage() {
           )}
         </div>
       </div>
-    </DashboardLayout>
+    
   );
 }

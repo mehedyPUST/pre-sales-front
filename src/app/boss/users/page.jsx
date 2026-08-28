@@ -1,12 +1,13 @@
 'use client';
+import { usePageTitle } from '../../../components/DashboardLayout';
 import { useEffect, useState } from 'react';
 import api from '../../../lib/axios';
 import { unwrapList, unwrapData } from '../../../lib/apiHelpers';
-import DashboardLayout from '../../../components/DashboardLayout';
 import toast from 'react-hot-toast';
 import { FiCheck, FiX, FiRefreshCw } from 'react-icons/fi';
 
 export default function BossUsersPage() {
+  usePageTitle('User Approvals');
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState('pending'); // pending | approved | all
@@ -68,8 +69,7 @@ export default function BossUsersPage() {
   };
 
   return (
-    <DashboardLayout title="User Approvals">
-      <div className="space-y-4">
+    <div className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-sm text-slate-500">
             New accounts stay locked until you approve them.
@@ -171,6 +171,6 @@ export default function BossUsersPage() {
           )}
         </div>
       </div>
-    </DashboardLayout>
+    
   );
 }
